@@ -20,6 +20,7 @@ import (
 
 	"github.com/glauth/glauth/v2/internal/monitoring"
 	"github.com/glauth/glauth/v2/pkg/config"
+	"github.com/glauth/glauth/v2/pkg/ldapfilter"
 	"github.com/glauth/glauth/v2/pkg/stats"
 	"github.com/glauth/ldap"
 	"github.com/pquerna/otp/totp"
@@ -192,6 +193,18 @@ func (h ldapHandler) Search(boundDN string, searchReq ldap.SearchRequest, conn n
 			time.Since(start).Seconds(),
 		)
 	}()
+
+	// The proxy forwards the filter string to the upstream directory, which
+	// re-parses it. Validate strictly per RFC 4515 first so malformed or
+	// ambiguous filters (broken escapes, unbalanced groups, empty AND/OR)
+	// are rejected at the edge instead of being concatenated into the
+	// upstream query semantics and potentially widening the result set
+	// beyond the bound organizational scope.
+	if verr := ldapfilter.Validate(searchReq.Filter); verr != nil {
+		h.log.Warn().Str("binddn", boundDN).Str("src", conn.RemoteAddr().String()).Str("filter", searchReq.Filter).Err(verr).Msg("Rejecting invalid LDAP search filter")
+		stats.Frontend.Add("search_errors", 1)
+		return ldap.ServerSearchResult{ResultCode: ldap.LDAPResultOperationsError}, fmt.Errorf("Search Error: invalid filter %q: %w", searchReq.Filter, verr)
+	}
 
 	wantAttributes := true
 	wantTypesOnly := false

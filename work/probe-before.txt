@@ -1,0 +1,63 @@
+=== RUN   TestZZProbe
+    zz_probe_test.go:72: FILTER "(cn=alice)"                                  -> 1 entries: [cn=alice,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(cn=al*)"                                    -> 1 entries: [cn=alice,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(cn=*lic*)"                                  -> 1 entries: [cn=alice,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(cn=*)"                                      -> 2 entries: [cn=alice,ou=eng,dc=glauth,dc=com cn=svc,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(objectclass=posixaccount)"                  -> 2 entries: [cn=alice,ou=eng,dc=glauth,dc=com cn=svc,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(cn=alice)(cn=bob)"                          -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: (cn=bob))
+    zz_probe_test.go:72: FILTER "(cn=*))(|(cn=*"                              -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: )(|(cn=*)
+    zz_probe_test.go:72: FILTER "(|(cn=alice)(cn=bob))"                       -> 1 entries: [cn=alice,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(&(cn=alice)(|(cn=bob)(cn=svc)))"            -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=alice\\29)"                              -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=alice\\28)"                              -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=alice\\*)"                               -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=alice\\00)"                              -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=alice\\"                                 -> LDAP error code=201 (LDAP Result Code 201 "": ldap: unexpected end of filter)
+    zz_probe_test.go:72: FILTER "(cn=)"                                       -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: (cn=))
+    zz_probe_test.go:72: FILTER "()"                                          -> LDAP error code=201 (LDAP Result Code 201 "": ldap: error parsing filter)
+    zz_probe_test.go:72: FILTER ""                                            -> LDAP error code=201 (LDAP Result Code 201 "": ldap: filter does not start with an '(')
+    zz_probe_test.go:72: FILTER "cn=alice"                                    -> LDAP error code=201 (LDAP Result Code 201 "": ldap: filter does not start with an '(')
+    zz_probe_test.go:72: FILTER "(cn=alice"                                   -> LDAP error code=201 (LDAP Result Code 201 "": ldap: unexpected end of filter)
+    zz_probe_test.go:72: FILTER "(cn=alice))"                                 -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: ))
+    zz_probe_test.go:72: FILTER "(&)"                                         -> 2 entries: [cn=alice,ou=eng,dc=glauth,dc=com cn=svc,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(|)"                                         -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(!(cn=alice))"                               -> 1 entries: [cn=svc,ou=eng,dc=glauth,dc=com]
+    zz_probe_test.go:72: FILTER "(cn=alice)(objectClass=*)"                   -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: (objectClass=*))
+    zz_probe_test.go:72: FILTER "(cn=alice#)"                                 -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=alice' OR '1'='1)"                       -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=admin')--"                               -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: --)
+    zz_probe_test.go:72: FILTER "(cn=${jndi:ldap://x})"                       -> 0 entries: []
+    zz_probe_test.go:72: FILTER "(cn=alice%00)"                               -> 0 entries: []
+----- now as svc with base dc=glauth,dc=com -----
+    zz_probe_test.go:76: FILTER "(cn=alice)"                                  -> 1 entries: [cn=alice,ou=eng,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(cn=al*)"                                    -> 1 entries: [cn=alice,ou=eng,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(cn=*lic*)"                                  -> 1 entries: [cn=alice,ou=eng,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(cn=*)"                                      -> 5 entries: [ou=eng,ou=users,dc=glauth,dc=com ou=sales,ou=users,dc=glauth,dc=com cn=alice,ou=eng,ou=users,dc=glauth,dc=com cn=bob,ou=sales,ou=users,dc=glauth,dc=com cn=svc,ou=eng,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(objectclass=posixaccount)"                  -> 3 entries: [cn=alice,ou=eng,ou=users,dc=glauth,dc=com cn=bob,ou=sales,ou=users,dc=glauth,dc=com cn=svc,ou=eng,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(cn=alice)(cn=bob)"                          -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: (cn=bob))
+    zz_probe_test.go:76: FILTER "(cn=*))(|(cn=*"                              -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: )(|(cn=*)
+    zz_probe_test.go:76: FILTER "(|(cn=alice)(cn=bob))"                       -> 2 entries: [cn=alice,ou=eng,ou=users,dc=glauth,dc=com cn=bob,ou=sales,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(&(cn=alice)(|(cn=bob)(cn=svc)))"            -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=alice\\29)"                              -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=alice\\28)"                              -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=alice\\*)"                               -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=alice\\00)"                              -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=alice\\"                                 -> LDAP error code=201 (LDAP Result Code 201 "": ldap: unexpected end of filter)
+    zz_probe_test.go:76: FILTER "(cn=)"                                       -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: (cn=))
+    zz_probe_test.go:76: FILTER "()"                                          -> LDAP error code=201 (LDAP Result Code 201 "": ldap: error parsing filter)
+    zz_probe_test.go:76: FILTER ""                                            -> LDAP error code=201 (LDAP Result Code 201 "": ldap: filter does not start with an '(')
+    zz_probe_test.go:76: FILTER "cn=alice"                                    -> LDAP error code=201 (LDAP Result Code 201 "": ldap: filter does not start with an '(')
+    zz_probe_test.go:76: FILTER "(cn=alice"                                   -> LDAP error code=201 (LDAP Result Code 201 "": ldap: unexpected end of filter)
+    zz_probe_test.go:76: FILTER "(cn=alice))"                                 -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: ))
+    zz_probe_test.go:76: FILTER "(&)"                                         -> 8 entries: [dc=glauth,dc=com ou=groups,dc=glauth,dc=com ou=users,dc=glauth,dc=com ou=eng,ou=users,dc=glauth,dc=com ou=sales,ou=users,dc=glauth,dc=com cn=alice,ou=eng,ou=users,dc=glauth,dc=com cn=bob,ou=sales,ou=users,dc=glauth,dc=com cn=svc,ou=eng,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(|)"                                         -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(!(cn=alice))"                               -> 7 entries: [dc=glauth,dc=com ou=groups,dc=glauth,dc=com ou=users,dc=glauth,dc=com ou=eng,ou=users,dc=glauth,dc=com ou=sales,ou=users,dc=glauth,dc=com cn=bob,ou=sales,ou=users,dc=glauth,dc=com cn=svc,ou=eng,ou=users,dc=glauth,dc=com]
+    zz_probe_test.go:76: FILTER "(cn=alice)(objectClass=*)"                   -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: (objectClass=*))
+    zz_probe_test.go:76: FILTER "(cn=alice#)"                                 -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=alice' OR '1'='1)"                       -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=admin')--"                               -> LDAP error code=201 (LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: --)
+    zz_probe_test.go:76: FILTER "(cn=${jndi:ldap://x})"                       -> 0 entries: []
+    zz_probe_test.go:76: FILTER "(cn=alice%00)"                               -> 0 entries: []
+--- PASS: TestZZProbe (0.08s)
+PASS
+ok  	github.com/glauth/glauth/v2	0.084s

@@ -1,0 +1,23 @@
+=== RUN   TestZZE2EFilterSecurity
+    zz_e2e_check_test.go:49: PASS fuzzy (cn=alice) (code=0 dns=[cn=alice,ou=eng,dc=glauth,dc=com] err=<nil>)
+    zz_e2e_check_test.go:49: PASS fuzzy (cn=al*) (code=0 dns=[cn=alice,ou=eng,dc=glauth,dc=com] err=<nil>)
+    zz_e2e_check_test.go:49: PASS fuzzy (cn=*lic*) (code=0 dns=[cn=alice,ou=eng,dc=glauth,dc=com] err=<nil>)
+    zz_e2e_check_test.go:49: PASS fuzzy (cn=*ice) (code=0 dns=[cn=alice,ou=eng,dc=glauth,dc=com] err=<nil>)
+    zz_e2e_check_test.go:52: FAIL fuzzy (objectclass=posixaccount) (code=0 dns=[cn=alice,ou=eng,dc=glauth,dc=com|cn=svc,ou=eng,dc=glauth,dc=com] err=<nil>)
+    zz_e2e_check_test.go:49: PASS wildcard confined to eng boundary (dns=[cn=alice,ou=eng,dc=glauth,dc=com cn=svc,ou=eng,dc=glauth,dc=com])
+    zz_e2e_check_test.go:49: PASS cross-boundary base denied (code=50 err=LDAP Result Code 50 "Insufficient Access Rights":  dns=[])
+    zz_e2e_check_test.go:49: PASS injection rejected (&) (code=1 err=LDAP Result Code 1 "Operations Error":  dns=[])
+    zz_e2e_check_test.go:49: PASS injection rejected (|) (code=1 err=LDAP Result Code 1 "Operations Error":  dns=[])
+    zz_e2e_check_test.go:49: PASS injection rejected (cn=alice\) (code=1 err=LDAP Result Code 1 "Operations Error":  dns=[])
+    zz_e2e_check_test.go:49: PASS injection rejected (cn=alice\zz) (code=1 err=LDAP Result Code 1 "Operations Error":  dns=[])
+    zz_e2e_check_test.go:49: PASS injection rejected (cn=alice\2) (code=1 err=LDAP Result Code 1 "Operations Error":  dns=[])
+    zz_e2e_check_test.go:49: PASS injection rejected (cn=alice(bob)) (code=201 err=LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: ) dns=[])
+    zz_e2e_check_test.go:49: PASS injection rejected (cn=*))(|(cn=* (code=201 err=LDAP Result Code 201 "": ldap: finished compiling filter with extra at end: )(|(cn=* dns=[])
+    zz_e2e_check_test.go:49: PASS svc fuzzy bob (dns=[cn=bob,ou=sales,ou=users,dc=glauth,dc=com] err=<nil>)
+    zz_e2e_check_test.go:49: PASS svc empty-and rejected (code=1 err=LDAP Result Code 1 "Operations Error": )
+    zz_e2e_check_test.go:49: PASS rfc escape accepted safely (code=0 dns=[] err=<nil>)
+    zz_e2e_check_test.go:116: 1 e2e checks failed
+--- FAIL: TestZZE2EFilterSecurity (0.03s)
+FAIL
+FAIL	github.com/glauth/glauth/v2	0.038s
+FAIL

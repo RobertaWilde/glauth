@@ -1,0 +1,94 @@
+go: downloading go.uber.org/mock v0.4.0
+# github.com/glauth/glauth/v2/internal/monitoring [github.com/glauth/glauth/v2/internal/monitoring.test]
+internal/monitoring/ldap_test.go:17:17: undefined: NewMockMonitorInterface
+internal/monitoring/ldap_test.go:18:20: undefined: NewMockLDAPServerInterface
+--- FAIL: TestConfigBackendRejectsPasswordlessUserBinds (0.12s)
+    Fri, 04 Dec 2026 01:36:06 +0800 INF AP start
+    Fri, 04 Dec 2026 01:36:06 +0800 INF Loading backend datastore=config position=0
+    Fri, 04 Dec 2026 01:36:06 +0800 INF LDAP server listening address=127.0.0.1:45231
+    Fri, 04 Dec 2026 01:36:06 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=_ src=127.0.0.1:48708
+    Fri, 04 Dec 2026 01:36:06 +0800 INF BindDN not part of our BaseDN basedn=dc=glauth,dc=com binddn=_
+    --- FAIL: TestConfigBackendRejectsPasswordlessUserBinds/arbitrary_password (0.00s)
+        glauth_test.go:122: 
+        glauth_test.go:124: bind result = "exec: \"ldapsearch\": executable file not found in $PATH", want "exit status 49"
+    --- FAIL: TestConfigBackendRejectsPasswordlessUserBinds/empty_password (0.00s)
+        glauth_test.go:122: 
+        glauth_test.go:124: bind result = "exec: \"ldapsearch\": executable file not found in $PATH", want "exit status 53"
+--- FAIL: TestSampleSimple (0.00s)
+    --- FAIL: TestSampleSimple/searching_for_the_'hackers'_user (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should find them in the 'superheros' group
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: dn: cn=hackers,ou=superheros,ou=users,dc=glauth,dc=com
+    --- FAIL: TestSampleSimple/searching_for_the_'hackers'_user_without_binding_with_a_group (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should find them in the 'superheros' group
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: dn: cn=hackers,ou=superheros,ou=users,dc=glauth,dc=com
+    --- FAIL: TestSampleSimple/searching_for_the_'hackers'_user_after_binding_using_the_account's_UPN (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should find them in the 'superheros' group
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: dn: cn=hackers,ou=superheros,ou=users,dc=glauth,dc=com
+    --- FAIL: TestSampleSimple/querying_the_root_SDE (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should get some meta information
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: supportedLDAPVersion: 3
+    --- FAIL: TestSampleSimple/querying_the_root_SDE_anonymously_without_authorizing_in_config_file (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should get error 50
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: exit status 50
+    --- FAIL: TestSampleSimple/enumerating_posix_groups (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should get a list starting with the 'superheros' group
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: dn: ou=superheros,ou=users,dc=glauth,dc=com
+    --- FAIL: TestSampleSimple/searching_for_members_of_the_'superheros'_group (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should get a list starting with the 'hackers' user
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: dn: cn=hackers,ou=superheros,ou=users,dc=glauth,dc=com
+    --- FAIL: TestSampleSimple/performing_a_complex_search_for_members_of_'superheros'_group (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should get a list starting with the 'hackers' user
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: dn: cn=hackers,ou=superheros,ou=users,dc=glauth,dc=com
+    --- FAIL: TestSampleSimple/searching_for_the_'hacker'_user_using_a_TOTP-enabled_account (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should find them in the 'superheros' group
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: dn: cn=hackers,ou=superheros,dc=glauth,dc=com
+    --- FAIL: TestSampleSimple/searching_for_the_'hacker'_user_using_a_TOTP-enabled_account_and_no_value (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should get 'Invalid credentials(49)'
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: exit status 49
+    --- FAIL: TestSampleSimple/searching_for_the_'hacker'_user_using_a_TOTP-enabled_account_and_the_wrong_value (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: should get 'Invalid credentials(49)'
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: exit status 49
+    --- FAIL: TestSampleSimple/searching_for_the_'hacker'_user (0.00s)
+        glauth_test.go:287: 
+        glauth_test.go:288: type should be 'Intern'
+            got:  exec: "ldapsearch": executable file not found in $PATH
+            want: employeetype: Intern
+FAIL
+FAIL	github.com/glauth/glauth/v2	0.133s
+FAIL	github.com/glauth/glauth/v2/internal/monitoring [build failed]
+?   	github.com/glauth/glauth/v2/internal/tls	[no test files]
+?   	github.com/glauth/glauth/v2/internal/toml	[no test files]
+?   	github.com/glauth/glauth/v2/internal/tracing	[no test files]
+?   	github.com/glauth/glauth/v2/internal/version	[no test files]
+ok  	github.com/glauth/glauth/v2/pkg/assets	0.064s
+?   	github.com/glauth/glauth/v2/pkg/config	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/frontend	[no test files]
+ok  	github.com/glauth/glauth/v2/pkg/handler	(cached)
+ok  	github.com/glauth/glauth/v2/pkg/ldapfilter	(cached)
+ok  	github.com/glauth/glauth/v2/pkg/logging	0.004s
+?   	github.com/glauth/glauth/v2/pkg/plugins	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/server	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/stats	[no test files]
+FAIL

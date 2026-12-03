@@ -1,0 +1,246 @@
+Fri, 04 Dec 2026 00:31:37 +0800 INF AP start
+Fri, 04 Dec 2026 00:31:37 +0800 INF Loading backend datastore=config position=0
+Fri, 04 Dec 2026 00:31:37 +0800 INF LDAP server listening address=127.0.0.1:3893
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45728
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45728
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=alice) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45728
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(cn=alice)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(cn=alice)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45740
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45740
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=al*) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45740
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(cn=al*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(cn=al*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45748
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45748
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=*lic*) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45748
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(cn=*lic*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(cn=*lic*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45760
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45760
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=*) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45760
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(cn=*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(cn=*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45762
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45762
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(objectclass=posixaccount) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45762
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=posixaccount
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(objectclass=posixaccount)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(objectclass=posixaccount)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45772
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45772
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45778
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45778
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45780
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45780
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(|(cn=alice)(cn=bob)) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45780
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(|(cn=alice)(cn=bob))
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(|(cn=alice)(cn=bob))
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45788
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45788
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(&(cn=alice)(|(cn=bob)(cn=svc))) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45788
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(&(cn=alice)(|(cn=bob)(cn=svc)))
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(&(cn=alice)(|(cn=bob)(cn=svc)))
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45804
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45804
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter="(cn=alice\\29)" scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45804
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter="(cn=alice\\29)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter="(cn=alice\\29)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45818
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45818
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter="(cn=alice\\28)" scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45818
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter="(cn=alice\\28)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter="(cn=alice\\28)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45826
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45826
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter="(cn=alice\\*)" scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45826
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter="(cn=alice\\*)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter="(cn=alice\\*)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45828
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45828
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter="(cn=alice\\00)" scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45828
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter="(cn=alice\\00)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter="(cn=alice\\00)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45842
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45842
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45856
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45856
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45862
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45862
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45878
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45878
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45884
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45884
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45898
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45898
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45904
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45904
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45908
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45908
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(&) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45908
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(&)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(&)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45914
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45914
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(|) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45914
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(|)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(|)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45922
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45922
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(!(cn=alice)) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45922
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(!(cn=alice))
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(!(cn=alice))
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45928
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45928
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45940
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45940
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=alice#) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45940
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(cn=alice#)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(cn=alice#)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45944
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45944
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter="(cn=alice' OR '1'='1)" scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45944
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter="(cn=alice' OR '1'='1)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter="(cn=alice' OR '1'='1)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45950
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45950
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45958
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45958
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=${jndi:ldap://x}) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45958
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(cn=${jndi:ldap://x})
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(cn=${jndi:ldap://x})
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45960
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45960
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=alice%00) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45960
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request default case=
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Account Search OK filter=(cn=alice%00)
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Search OK filter=(cn=alice%00)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:45974
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:45974
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(cn=alice) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:45974
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(cn=alice)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:45988
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:45988
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(cn=al*) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:45988
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(cn=al*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:45998
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:45998
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(cn=*lic*) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:45998
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(cn=*lic*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46000
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46000
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(cn=*) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46000
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(cn=*)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46016
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46016
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(objectclass=posixaccount) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46016
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(objectclass=posixaccount)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46032
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46032
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46048
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46048
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46060
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46060
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(|(cn=alice)(cn=bob)) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46060
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(|(cn=alice)(cn=bob))
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46076
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46076
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(&(cn=alice)(|(cn=bob)(cn=svc))) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46076
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(&(cn=alice)(|(cn=bob)(cn=svc)))
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46078
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46078
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter="(cn=alice\\29)" scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46078
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter="(cn=alice\\29)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46094
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46094
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter="(cn=alice\\28)" scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46094
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter="(cn=alice\\28)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46096
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46096
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter="(cn=alice\\*)" scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46096
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter="(cn=alice\\*)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46098
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46098
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter="(cn=alice\\00)" scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46098
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter="(cn=alice\\00)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46102
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46102
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46112
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46112
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46126
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46126
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46130
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46130
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46138
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46138
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46148
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46148
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46164
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46164
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46168
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46168
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(&) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46168
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(&)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46182
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46182
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(|) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46182
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(|)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46184
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46184
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(!(cn=alice)) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46184
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(!(cn=alice))
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46190
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46190
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46206
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46206
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(cn=alice#) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46206
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(cn=alice#)
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46208
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46208
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter="(cn=alice' OR '1'='1)" scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46208
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter="(cn=alice' OR '1'='1)"
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46220
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46220
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46234
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46234
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(cn=${jndi:ldap://x}) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46234
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(cn=${jndi:ldap://x})
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46236
+Fri, 04 Dec 2026 00:32:05 +0800 INF Bind success binddn=cn=svc,dc=glauth,dc=com src=127.0.0.1:46236
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=svc,dc=glauth,dc=com filter=(cn=alice%00) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:46236
+Fri, 04 Dec 2026 00:32:05 +0800 INF Search request special case="top-level browse"
+Fri, 04 Dec 2026 00:32:05 +0800 INF AP: Top-Level Browse OK filter=(cn=alice%00)
+Fri, 04 Dec 2026 01:22:09 +0800 INF AP exit

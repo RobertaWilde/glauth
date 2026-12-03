@@ -19,6 +19,7 @@ import (
 
 	"github.com/glauth/glauth/v2/internal/monitoring"
 	"github.com/glauth/glauth/v2/pkg/config"
+	"github.com/glauth/glauth/v2/pkg/ldapfilter"
 	"github.com/glauth/glauth/v2/pkg/stats"
 	"github.com/glauth/ldap"
 	msgraph "github.com/yaegashi/msgraph.go/v1.0"
@@ -146,6 +147,12 @@ func (h ownCloudHandler) Search(bindDN string, searchReq ldap.SearchRequest, con
 			time.Since(start).Seconds(),
 		)
 	}()
+
+	if verr := ldapfilter.Validate(searchReq.Filter); verr != nil {
+		h.log.Warn().Str("binddn", bindDN).Str("filter", searchReq.Filter).Err(verr).Msg("Rejecting invalid LDAP search filter")
+		stats.Frontend.Add("search_errors", 1)
+		return ldap.ServerSearchResult{ResultCode: ldap.LDAPResultOperationsError}, fmt.Errorf("search error: invalid filter %q: %w", searchReq.Filter, verr)
+	}
 
 	bindDN = strings.ToLower(bindDN)
 	baseDN := strings.ToLower("," + h.backend.BaseDN)

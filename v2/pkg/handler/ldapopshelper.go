@@ -22,6 +22,7 @@ import (
 
 	"github.com/GeertJohan/yubigo"
 	"github.com/glauth/glauth/v2/pkg/config"
+	"github.com/glauth/glauth/v2/pkg/ldapfilter"
 	"github.com/glauth/glauth/v2/pkg/stats"
 	"github.com/glauth/ldap"
 	"github.com/pquerna/otp/totp"
@@ -512,6 +513,18 @@ func (l LDAPOpsHelper) Bind(ctx context.Context, h LDAPOpsHandler, bindDN, bindS
 func (l LDAPOpsHelper) Search(ctx context.Context, h LDAPOpsHandler, bindDN string, searchReq ldap.SearchRequest, conn net.Conn) (result ldap.ServerSearchResult, err error) {
 	ctx, span := l.tracer.Start(ctx, "handler.LDAPOpsHelper.Search")
 	defer span.End()
+
+	// Security gate: every filter reaching the config/SQL/embed backends is
+	// parsed strictly per RFC 4515. The LDAP library's own compiler is
+	// lenient (it accepts empty AND/OR sets and malformed escapes and does
+	// not decode \HH sequences), so a crafted filter could otherwise change
+	// the asserted condition. Illegal filters are rejected explicitly instead
+	// of being silently reinterpreted downstream.
+	if verr := ldapfilter.Validate(searchReq.Filter); verr != nil {
+		h.GetLog().Warn().Str("binddn", bindDN).Str("filter", searchReq.Filter).Err(verr).Msg("Rejecting invalid LDAP search filter")
+		stats.Frontend.Add("search_errors", 1)
+		return ldap.ServerSearchResult{ResultCode: ldap.LDAPResultOperationsError}, fmt.Errorf("Search Error: invalid filter %q: %w", searchReq.Filter, verr)
+	}
 
 	if l.isInTimeout(ctx, h, conn) {
 		return ldap.ServerSearchResult{ResultCode: ldap.LDAPResultUnwillingToPerform}, fmt.Errorf("Source is in a timeout")

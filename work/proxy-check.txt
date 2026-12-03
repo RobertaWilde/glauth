@@ -1,0 +1,5 @@
+=== RUN   TestZZProxyFilterGate
+    zz_proxy_check_test.go:155: upstream received filters: [(cn=upstream*) (&(objectClass=*)(cn=upstream-user))]
+--- PASS: TestZZProxyFilterGate (0.56s)
+PASS
+ok  	github.com/glauth/glauth/v2	0.565s

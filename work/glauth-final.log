@@ -1,0 +1,54 @@
+Fri, 04 Dec 2026 01:42:27 +0800 INF AP start
+Fri, 04 Dec 2026 01:42:27 +0800 INF Loading backend datastore=config position=0
+Fri, 04 Dec 2026 01:42:27 +0800 INF LDAP server listening address=127.0.0.1:3893
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45418
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45418
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=alice) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45418
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request default case=
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Account Search OK filter=(cn=alice)
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Search OK filter=(cn=alice)
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45424
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45424
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=al*) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45424
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request default case=
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Account Search OK filter=(cn=al*)
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Search OK filter=(cn=al*)
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45432
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45432
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=*lic*) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45432
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request default case=
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Account Search OK filter=(cn=*lic*)
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Search OK filter=(cn=*lic*)
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45434
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45434
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=*ice) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45434
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request default case=
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Account Search OK filter=(cn=*ice)
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Search OK filter=(cn=*ice)
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45450
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45450
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45466
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45466
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(&(cn=alice)) scope=2 searchbasedn=ou=eng,dc=glauth,dc=com src=127.0.0.1:45466
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request default case=
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Account Search OK filter=(&(cn=alice))
+Fri, 04 Dec 2026 01:43:30 +0800 INF AP: Search OK filter=(&(cn=alice))
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45476
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45476
+Fri, 04 Dec 2026 01:43:30 +0800 WRN Rejecting invalid LDAP search filter error="ldapfilter: invalid search filter: at offset 2: & group requires at least one filter" binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(&)
+Fri, 04 Dec 2026 01:43:30 +0800 INF handleSearchRequest error LDAP Result Code 1 "Operations Error": Search Error: invalid filter "(&)": ldapfilter: invalid search filter: at offset 2: & group requires at least one filter
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45492
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45492
+Fri, 04 Dec 2026 01:43:30 +0800 WRN Rejecting invalid LDAP search filter error="ldapfilter: invalid search filter: at offset 9: invalid escape sequence (expected \\HH)" binddn=cn=alice,ou=eng,dc=glauth,dc=com filter="(cn=alice\\zz)"
+Fri, 04 Dec 2026 01:43:30 +0800 INF handleSearchRequest error LDAP Result Code 1 "Operations Error": Search Error: invalid filter "(cn=alice\\zz)": ldapfilter: invalid search filter: at offset 9: invalid escape sequence (expected \HH)
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45506
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45506
+Fri, 04 Dec 2026 01:43:30 +0800 WRN Rejecting invalid LDAP search filter error="ldapfilter: invalid search filter: at offset 9: invalid escape sequence (expected \\HH)" binddn=cn=alice,ou=eng,dc=glauth,dc=com filter="(cn=alice\\)"
+Fri, 04 Dec 2026 01:43:30 +0800 INF handleSearchRequest error LDAP Result Code 1 "Operations Error": Search Error: invalid filter "(cn=alice\\)": ldapfilter: invalid search filter: at offset 9: invalid escape sequence (expected \HH)
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45508
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45508
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45520
+Fri, 04 Dec 2026 01:43:30 +0800 INF Bind success binddn=cn=alice,ou=eng,dc=glauth,dc=com src=127.0.0.1:45520
+Fri, 04 Dec 2026 01:43:30 +0800 INF Search request basedn=dc=glauth,dc=com binddn=cn=alice,ou=eng,dc=glauth,dc=com filter=(cn=*) scope=2 searchbasedn=dc=glauth,dc=com src=127.0.0.1:45520
+Fri, 04 Dec 2026 01:43:30 +0800 INF handleSearchRequest error LDAP Result Code 50 "Insufficient Access Rights": Search Error: no capability allowing BindDN cn=alice,ou=eng,dc=glauth,dc=com to perform search in dc=glauth,dc=com
+Fri, 04 Dec 2026 01:43:40 +0800 INF AP exit
