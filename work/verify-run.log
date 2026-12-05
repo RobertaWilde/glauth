@@ -1,0 +1,164 @@
+== Go toolchain ==
+go version go1.25.10 linux/amd64
+== gofmt (new/changed files must be clean) ==
+gofmt clean
+== 1) identity package: boundaries, paired store, conflicts, 1M/3s gate ==
+=== RUN   TestNormalizeFullWidthAndHalfWidth
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_Latin_word_folds_to_half-width_lowercase
+=== RUN   TestNormalizeFullWidthAndHalfWidth/half-width_uppercase_folds_to_lowercase
+=== RUN   TestNormalizeFullWidthAndHalfWidth/mixed_full-width_and_half-width
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_digits_map_to_ASCII_digits
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_space_is_compatibility-mapped_then_trimmed_internally
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_punctuation
+--- PASS: TestNormalizeFullWidthAndHalfWidth (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_Latin_word_folds_to_half-width_lowercase (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/half-width_uppercase_folds_to_lowercase (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/mixed_full-width_and_half-width (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_digits_map_to_ASCII_digits (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_space_is_compatibility-mapped_then_trimmed_internally (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_punctuation (0.00s)
+=== RUN   TestNormalizeCombiningCharacters
+=== RUN   TestNormalizeCombiningCharacters/precomposed_e-acute_vs_e_+_combining_acute
+=== RUN   TestNormalizeCombiningCharacters/precomposed_n-tilde_vs_n_+_combining_tilde
+=== RUN   TestNormalizeCombiningCharacters/capital_E_+_acute_folds_to_lowercase_composed_e-acute
+=== RUN   TestNormalizeCombiningCharacters/café_with_mixed_composition
+--- PASS: TestNormalizeCombiningCharacters (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/precomposed_e-acute_vs_e_+_combining_acute (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/precomposed_n-tilde_vs_n_+_combining_tilde (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/capital_E_+_acute_folds_to_lowercase_composed_e-acute (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/café_with_mixed_composition (0.00s)
+=== RUN   TestNormalizeZeroWidthCharacters
+=== RUN   TestNormalizeZeroWidthCharacters/zero_width_joiner_U+200D
+=== RUN   TestNormalizeZeroWidthCharacters/byte_order_mark_U+FEFF
+=== RUN   TestNormalizeZeroWidthCharacters/word_joiner_U+2060
+=== RUN   TestNormalizeZeroWidthCharacters/soft_hyphen_U+00AD
+=== RUN   TestNormalizeZeroWidthCharacters/right-to-left_mark_U+200F
+=== RUN   TestNormalizeZeroWidthCharacters/right-to-left_override_U+202E
+=== RUN   TestNormalizeZeroWidthCharacters/zero_width_space_U+200B
+=== RUN   TestNormalizeZeroWidthCharacters/zero_width_non-joiner_U+200C
+--- PASS: TestNormalizeZeroWidthCharacters (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/zero_width_joiner_U+200D (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/byte_order_mark_U+FEFF (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/word_joiner_U+2060 (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/soft_hyphen_U+00AD (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/right-to-left_mark_U+200F (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/right-to-left_override_U+202E (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/zero_width_space_U+200B (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/zero_width_non-joiner_U+200C (0.00s)
+=== RUN   TestNormalizeEmptyAfterNormalization
+--- PASS: TestNormalizeEmptyAfterNormalization (0.00s)
+=== RUN   TestPipelineStagesAreIndividuallyOptional
+--- PASS: TestPipelineStagesAreIndividuallyOptional (0.00s)
+=== RUN   TestNormalizeIsIdempotent
+--- PASS: TestNormalizeIsIdempotent (0.00s)
+=== RUN   TestIsInvisibleClassifiesFormatCharacters
+--- PASS: TestIsInvisibleClassifiesFormatCharacters (0.00s)
+=== RUN   TestEntryStoresOriginalAndCanonicalAsPair
+--- PASS: TestEntryStoresOriginalAndCanonicalAsPair (0.00s)
+=== RUN   TestConflictKeepsBothRowsAndMarksThem
+--- PASS: TestConflictKeepsBothRowsAndMarksThem (0.00s)
+=== RUN   TestUnambiguousIdentifierResolves
+--- PASS: TestUnambiguousIdentifierResolves (0.00s)
+=== RUN   TestDuplicateOriginalIsIdempotent
+--- PASS: TestDuplicateOriginalIsIdempotent (0.00s)
+=== RUN   TestEmptyCanonicalIsRejected
+--- PASS: TestEmptyCanonicalIsRejected (0.00s)
+=== RUN   TestNamespacesKeepIdentifierSpacesSeparate
+--- PASS: TestNamespacesKeepIdentifierSpacesSeparate (0.00s)
+=== RUN   TestBuildIndexReportIncludesConflicts
+--- PASS: TestBuildIndexReportIncludesConflicts (0.00s)
+=== RUN   TestRegistryConcurrentLookupAndAdd
+--- PASS: TestRegistryConcurrentLookupAndAdd (0.00s)
+=== RUN   TestBuildIndexOneMillionWithin3Seconds
+    registry_test.go:292: normalized+indexed 1000000 identifiers in 1.407918762s (indexed=1000000 rejected=0 conflictGroups=0)
+--- PASS: TestBuildIndexOneMillionWithin3Seconds (1.52s)
+PASS
+ok  	github.com/glauth/glauth/v2/pkg/identity	1.554s
+== 2) handler integration: conflict rejection through Bind/FindUser/FindGroup ==
+=== RUN   TestConfigHandlerConflictLookupRejectsEverySpelling
+--- PASS: TestConfigHandlerConflictLookupRejectsEverySpelling (0.00s)
+=== RUN   TestConfigHandlerConflictBindIsRejectedWhileNormalBindWorks
+--- PASS: TestConfigHandlerConflictBindIsRejectedWhileNormalBindWorks (0.00s)
+=== RUN   TestConfigHandlerUniqueUnicodeSpellingMatchesCanonicalUser
+--- PASS: TestConfigHandlerUniqueUnicodeSpellingMatchesCanonicalUser (0.00s)
+=== RUN   TestConfigHandlerMailUPNConflictAndUniqueMatch
+--- PASS: TestConfigHandlerMailUPNConflictAndUniqueMatch (0.00s)
+=== RUN   TestConfigHandlerZeroWidthOnlyIdentifierIsNotIndexed
+--- PASS: TestConfigHandlerZeroWidthOnlyIdentifierIsNotIndexed (0.00s)
+=== RUN   TestUserDirectoryRebuildsAfterConfigReload
+--- PASS: TestUserDirectoryRebuildsAfterConfigReload (0.00s)
+=== RUN   TestNewConfigHandlerWiresIdentityIndex
+--- PASS: TestNewConfigHandlerWiresIdentityIndex (0.00s)
+PASS
+ok  	github.com/glauth/glauth/v2/pkg/handler	0.006s
+== 3) full pkg + internal test suite ==
+ok  	github.com/glauth/glauth/v2/pkg/assets	0.068s
+?   	github.com/glauth/glauth/v2/pkg/config	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/frontend	[no test files]
+ok  	github.com/glauth/glauth/v2/pkg/handler	0.009s
+ok  	github.com/glauth/glauth/v2/pkg/identity	1.606s
+ok  	github.com/glauth/glauth/v2/pkg/logging	0.007s
+?   	github.com/glauth/glauth/v2/pkg/plugins	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/server	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/stats	[no test files]
+ok  	github.com/glauth/glauth/v2/internal/monitoring	0.019s
+?   	github.com/glauth/glauth/v2/internal/tls	[no test files]
+?   	github.com/glauth/glauth/v2/internal/toml	[no test files]
+?   	github.com/glauth/glauth/v2/internal/tracing	[no test files]
+?   	github.com/glauth/glauth/v2/internal/version	[no test files]
+== 4) build glauth binary ==
+== 5) real binary + real LDAP TCP end-to-end conflict check ==
+=== RUN   TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF AP start
+    Sun, 06 Dec 2026 00:41:35 +0800 ERR Identifier normalization conflict: distinct spellings collapse to one canonical key; matching is rejected until the configuration is fixed canonical=alice group=CG-000001 namespace=user.name originals=["alice","aliｃe"]
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Loading backend datastore=config position=0
+    Sun, 06 Dec 2026 00:41:35 +0800 INF LDAP server listening address=127.0.0.1:46283
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=_ src=127.0.0.1:45990
+    Sun, 06 Dec 2026 00:41:35 +0800 INF BindDN not part of our BaseDN basedn=dc=identity,dc=test binddn=_
+=== RUN   TestIdentityNormalizationE2E/ascii_alice_with_own_password_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=alice,dc=identity,dc=test src=127.0.0.1:45992
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"alice\" collides across 2 distinct originals [alice, aliｃe]" identifier=alice searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username=alice
+=== RUN   TestIdentityNormalizationE2E/full-width_c_account_with_own_password_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn="cn=aliｃe,dc=identity,dc=test" src=127.0.0.1:45996
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"aliｃe\" collides across 2 distinct originals [alice, aliｃe]" identifier="aliｃe" searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username="aliｃe"
+=== RUN   TestIdentityNormalizationE2E/zero-width_spelling_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn="cn=ali\u200bce,dc=identity,dc=test" src=127.0.0.1:45998
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"ali\\u200bce\" collides across 2 distinct originals [alice, aliｃe]" identifier="ali\u200bce" searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username="ali\u200bce"
+=== RUN   TestIdentityNormalizationE2E/uppercase_spelling_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=alice,dc=identity,dc=test src=127.0.0.1:46004
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"alice\" collides across 2 distinct originals [alice, aliｃe]" identifier=alice searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username=alice
+=== RUN   TestIdentityNormalizationE2E/bob_correct_password_binds
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46016
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind success binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46016
+=== RUN   TestIdentityNormalizationE2E/bob_wrong_password_rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46032
+    Sun, 06 Dec 2026 00:41:35 +0800 INF invalid credentials binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46032
+--- PASS: TestIdentityNormalizationE2E (0.15s)
+    --- PASS: TestIdentityNormalizationE2E/ascii_alice_with_own_password_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/full-width_c_account_with_own_password_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/zero-width_spelling_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/uppercase_spelling_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/bob_correct_password_binds (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/bob_wrong_password_rejected (0.00s)
+PASS
+ok  	github.com/glauth/glauth/v2	0.152s
+== 6) million-identifier build benchmark (single iteration) ==
+goos: linux
+goarch: amd64
+pkg: github.com/glauth/glauth/v2/pkg/identity
+cpu: AMD Ryzen 7 9700X 8-Core Processor             
+BenchmarkBuildIndexOneMillion-16    	       1	1370161218 ns/op	1037218808 B/op	 5008233 allocs/op
+PASS
+ok  	github.com/glauth/glauth/v2/pkg/identity	1.523s
+
+ALL VERIFICATION STEPS PASSED

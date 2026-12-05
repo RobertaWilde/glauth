@@ -1,0 +1,14 @@
+ok  	github.com/glauth/glauth/v2/pkg/assets	0.068s
+?   	github.com/glauth/glauth/v2/pkg/config	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/frontend	[no test files]
+ok  	github.com/glauth/glauth/v2/pkg/handler	0.009s
+ok  	github.com/glauth/glauth/v2/pkg/identity	1.606s
+ok  	github.com/glauth/glauth/v2/pkg/logging	0.007s
+?   	github.com/glauth/glauth/v2/pkg/plugins	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/server	[no test files]
+?   	github.com/glauth/glauth/v2/pkg/stats	[no test files]
+ok  	github.com/glauth/glauth/v2/internal/monitoring	0.019s
+?   	github.com/glauth/glauth/v2/internal/tls	[no test files]
+?   	github.com/glauth/glauth/v2/internal/toml	[no test files]
+?   	github.com/glauth/glauth/v2/internal/tracing	[no test files]
+?   	github.com/glauth/glauth/v2/internal/version	[no test files]

@@ -1,0 +1,16 @@
+=== RUN   TestConfigHandlerConflictLookupRejectsEverySpelling
+--- PASS: TestConfigHandlerConflictLookupRejectsEverySpelling (0.00s)
+=== RUN   TestConfigHandlerConflictBindIsRejectedWhileNormalBindWorks
+--- PASS: TestConfigHandlerConflictBindIsRejectedWhileNormalBindWorks (0.00s)
+=== RUN   TestConfigHandlerUniqueUnicodeSpellingMatchesCanonicalUser
+--- PASS: TestConfigHandlerUniqueUnicodeSpellingMatchesCanonicalUser (0.00s)
+=== RUN   TestConfigHandlerMailUPNConflictAndUniqueMatch
+--- PASS: TestConfigHandlerMailUPNConflictAndUniqueMatch (0.00s)
+=== RUN   TestConfigHandlerZeroWidthOnlyIdentifierIsNotIndexed
+--- PASS: TestConfigHandlerZeroWidthOnlyIdentifierIsNotIndexed (0.00s)
+=== RUN   TestUserDirectoryRebuildsAfterConfigReload
+--- PASS: TestUserDirectoryRebuildsAfterConfigReload (0.00s)
+=== RUN   TestNewConfigHandlerWiresIdentityIndex
+--- PASS: TestNewConfigHandlerWiresIdentityIndex (0.00s)
+PASS
+ok  	github.com/glauth/glauth/v2/pkg/handler	0.006s

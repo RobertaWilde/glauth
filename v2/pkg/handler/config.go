@@ -6,7 +6,6 @@ import (
 	"net"
 	"regexp"
 	"sort"
-	"strings"
 	"time"
 
 	"github.com/rs/zerolog"
@@ -26,6 +25,7 @@ type configHandler struct {
 	yubikeyAuth *yubigo.YubiAuth
 	ldohelper   LDAPOpsHelper
 	attmatcher  *regexp.Regexp
+	dir         *userDirectory
 
 	monitor monitoring.MonitorInterface
 	tracer  trace.Tracer
@@ -44,6 +44,9 @@ func NewConfigHandler(opts ...Option) Handler {
 		attmatcher:  configattributematcher,
 		monitor:     options.Monitor,
 		tracer:      options.Tracer,
+	}
+	if options.Config != nil {
+		handler.dir = newUserDirectory(options.Config, options.Logger)
 	}
 	return handler
 }
@@ -139,40 +142,39 @@ func (h configHandler) Delete(boundDN string, deleteDN string, conn net.Conn) (r
 func (h configHandler) FindUser(ctx context.Context, userName string, searchByUPN bool) (f bool, u config.User, err error) {
 	ctx, span := h.tracer.Start(ctx, "handler.configHandler.FindUser")
 	defer span.End()
-	user := config.User{}
-	found := false
 
-	for _, u := range h.cfg.Users {
-		if searchByUPN {
-			if strings.EqualFold(u.Mail, userName) {
-				found = true
-				user = u
-			}
-		} else {
-			if strings.EqualFold(u.Name, userName) {
-				found = true
-				user = u
-			}
-		}
+	directory := h.dir
+	if directory == nil {
+		// Hand-built handlers in tests and direct construction still get a
+		// working normalized index.
+		directory = newUserDirectory(h.cfg, h.log)
 	}
 
-	return found, user, nil
+	user, found, lookupErr := directory.FindUser(userName, searchByUPN)
+	if lookupErr != nil && h.log != nil {
+		h.log.Warn().
+			Err(lookupErr).
+			Str("identifier", userName).
+			Bool("searchByUPN", searchByUPN).
+			Msg("Normalized identifier lookup rejected")
+	}
+	return found, user, lookupErr
 }
 
 func (h configHandler) FindGroup(ctx context.Context, groupName string) (f bool, g config.Group, err error) {
 	ctx, span := h.tracer.Start(ctx, "handler.configHandler.FindGroup")
 	defer span.End()
-	// TODO Does g get erased, and above does u get erased?
-	// TODO and what about f?
-	group := config.Group{}
-	found := false
-	for _, g := range h.cfg.Groups {
-		if strings.EqualFold(g.Name, groupName) {
-			found = true
-			group = g
-		}
+
+	directory := h.dir
+	if directory == nil {
+		directory = newUserDirectory(h.cfg, h.log)
 	}
-	return found, group, nil
+
+	group, found, lookupErr := directory.FindGroup(groupName)
+	if lookupErr != nil && h.log != nil {
+		h.log.Warn().Err(lookupErr).Str("group", groupName).Msg("Normalized group lookup rejected")
+	}
+	return found, group, lookupErr
 }
 
 func (h configHandler) FindPosixAccounts(ctx context.Context, hierarchy string) (entrylist []*ldap.Entry, err error) {

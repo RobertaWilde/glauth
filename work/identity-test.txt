@@ -1,0 +1,71 @@
+=== RUN   TestNormalizeFullWidthAndHalfWidth
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_Latin_word_folds_to_half-width_lowercase
+=== RUN   TestNormalizeFullWidthAndHalfWidth/half-width_uppercase_folds_to_lowercase
+=== RUN   TestNormalizeFullWidthAndHalfWidth/mixed_full-width_and_half-width
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_digits_map_to_ASCII_digits
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_space_is_compatibility-mapped_then_trimmed_internally
+=== RUN   TestNormalizeFullWidthAndHalfWidth/full-width_punctuation
+--- PASS: TestNormalizeFullWidthAndHalfWidth (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_Latin_word_folds_to_half-width_lowercase (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/half-width_uppercase_folds_to_lowercase (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/mixed_full-width_and_half-width (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_digits_map_to_ASCII_digits (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_space_is_compatibility-mapped_then_trimmed_internally (0.00s)
+    --- PASS: TestNormalizeFullWidthAndHalfWidth/full-width_punctuation (0.00s)
+=== RUN   TestNormalizeCombiningCharacters
+=== RUN   TestNormalizeCombiningCharacters/precomposed_e-acute_vs_e_+_combining_acute
+=== RUN   TestNormalizeCombiningCharacters/precomposed_n-tilde_vs_n_+_combining_tilde
+=== RUN   TestNormalizeCombiningCharacters/capital_E_+_acute_folds_to_lowercase_composed_e-acute
+=== RUN   TestNormalizeCombiningCharacters/café_with_mixed_composition
+--- PASS: TestNormalizeCombiningCharacters (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/precomposed_e-acute_vs_e_+_combining_acute (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/precomposed_n-tilde_vs_n_+_combining_tilde (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/capital_E_+_acute_folds_to_lowercase_composed_e-acute (0.00s)
+    --- PASS: TestNormalizeCombiningCharacters/café_with_mixed_composition (0.00s)
+=== RUN   TestNormalizeZeroWidthCharacters
+=== RUN   TestNormalizeZeroWidthCharacters/zero_width_joiner_U+200D
+=== RUN   TestNormalizeZeroWidthCharacters/byte_order_mark_U+FEFF
+=== RUN   TestNormalizeZeroWidthCharacters/word_joiner_U+2060
+=== RUN   TestNormalizeZeroWidthCharacters/soft_hyphen_U+00AD
+=== RUN   TestNormalizeZeroWidthCharacters/right-to-left_mark_U+200F
+=== RUN   TestNormalizeZeroWidthCharacters/right-to-left_override_U+202E
+=== RUN   TestNormalizeZeroWidthCharacters/zero_width_space_U+200B
+=== RUN   TestNormalizeZeroWidthCharacters/zero_width_non-joiner_U+200C
+--- PASS: TestNormalizeZeroWidthCharacters (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/zero_width_joiner_U+200D (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/byte_order_mark_U+FEFF (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/word_joiner_U+2060 (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/soft_hyphen_U+00AD (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/right-to-left_mark_U+200F (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/right-to-left_override_U+202E (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/zero_width_space_U+200B (0.00s)
+    --- PASS: TestNormalizeZeroWidthCharacters/zero_width_non-joiner_U+200C (0.00s)
+=== RUN   TestNormalizeEmptyAfterNormalization
+--- PASS: TestNormalizeEmptyAfterNormalization (0.00s)
+=== RUN   TestPipelineStagesAreIndividuallyOptional
+--- PASS: TestPipelineStagesAreIndividuallyOptional (0.00s)
+=== RUN   TestNormalizeIsIdempotent
+--- PASS: TestNormalizeIsIdempotent (0.00s)
+=== RUN   TestIsInvisibleClassifiesFormatCharacters
+--- PASS: TestIsInvisibleClassifiesFormatCharacters (0.00s)
+=== RUN   TestEntryStoresOriginalAndCanonicalAsPair
+--- PASS: TestEntryStoresOriginalAndCanonicalAsPair (0.00s)
+=== RUN   TestConflictKeepsBothRowsAndMarksThem
+--- PASS: TestConflictKeepsBothRowsAndMarksThem (0.00s)
+=== RUN   TestUnambiguousIdentifierResolves
+--- PASS: TestUnambiguousIdentifierResolves (0.00s)
+=== RUN   TestDuplicateOriginalIsIdempotent
+--- PASS: TestDuplicateOriginalIsIdempotent (0.00s)
+=== RUN   TestEmptyCanonicalIsRejected
+--- PASS: TestEmptyCanonicalIsRejected (0.00s)
+=== RUN   TestNamespacesKeepIdentifierSpacesSeparate
+--- PASS: TestNamespacesKeepIdentifierSpacesSeparate (0.00s)
+=== RUN   TestBuildIndexReportIncludesConflicts
+--- PASS: TestBuildIndexReportIncludesConflicts (0.00s)
+=== RUN   TestRegistryConcurrentLookupAndAdd
+--- PASS: TestRegistryConcurrentLookupAndAdd (0.00s)
+=== RUN   TestBuildIndexOneMillionWithin3Seconds
+    registry_test.go:292: normalized+indexed 1000000 identifiers in 1.407918762s (indexed=1000000 rejected=0 conflictGroups=0)
+--- PASS: TestBuildIndexOneMillionWithin3Seconds (1.52s)
+PASS
+ok  	github.com/glauth/glauth/v2/pkg/identity	1.554s

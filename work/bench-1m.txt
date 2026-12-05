@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: github.com/glauth/glauth/v2/pkg/identity
+cpu: AMD Ryzen 7 9700X 8-Core Processor             
+BenchmarkBuildIndexOneMillion-16    	       1	1370161218 ns/op	1037218808 B/op	 5008233 allocs/op
+PASS
+ok  	github.com/glauth/glauth/v2/pkg/identity	1.523s

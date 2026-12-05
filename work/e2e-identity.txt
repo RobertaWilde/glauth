@@ -1,0 +1,44 @@
+=== RUN   TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF AP start
+    Sun, 06 Dec 2026 00:41:35 +0800 ERR Identifier normalization conflict: distinct spellings collapse to one canonical key; matching is rejected until the configuration is fixed canonical=alice group=CG-000001 namespace=user.name originals=["alice","aliｃe"]
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Loading backend datastore=config position=0
+    Sun, 06 Dec 2026 00:41:35 +0800 INF LDAP server listening address=127.0.0.1:46283
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=_ src=127.0.0.1:45990
+    Sun, 06 Dec 2026 00:41:35 +0800 INF BindDN not part of our BaseDN basedn=dc=identity,dc=test binddn=_
+=== RUN   TestIdentityNormalizationE2E/ascii_alice_with_own_password_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=alice,dc=identity,dc=test src=127.0.0.1:45992
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"alice\" collides across 2 distinct originals [alice, aliｃe]" identifier=alice searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username=alice
+=== RUN   TestIdentityNormalizationE2E/full-width_c_account_with_own_password_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn="cn=aliｃe,dc=identity,dc=test" src=127.0.0.1:45996
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"aliｃe\" collides across 2 distinct originals [alice, aliｃe]" identifier="aliｃe" searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username="aliｃe"
+=== RUN   TestIdentityNormalizationE2E/zero-width_spelling_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn="cn=ali\u200bce,dc=identity,dc=test" src=127.0.0.1:45998
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"ali\\u200bce\" collides across 2 distinct originals [alice, aliｃe]" identifier="ali\u200bce" searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username="ali\u200bce"
+=== RUN   TestIdentityNormalizationE2E/uppercase_spelling_is_conflict-rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=alice,dc=identity,dc=test src=127.0.0.1:46004
+    Sun, 06 Dec 2026 00:41:35 +0800 WRN Normalized identifier lookup rejected error="identity: canonical identifier collides across distinct originals: user.name identifier \"alice\" collides across 2 distinct originals [alice, aliｃe]" identifier=alice searchByUPN=false
+    Sun, 06 Dec 2026 00:41:35 +0800 INF User not found username=alice
+=== RUN   TestIdentityNormalizationE2E/bob_correct_password_binds
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46016
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind success binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46016
+=== RUN   TestIdentityNormalizationE2E/bob_wrong_password_rejected
+=== NAME  TestIdentityNormalizationE2E
+    Sun, 06 Dec 2026 00:41:35 +0800 INF Bind request basedn=dc=identity,dc=test binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46032
+    Sun, 06 Dec 2026 00:41:35 +0800 INF invalid credentials binddn=cn=bob,dc=identity,dc=test src=127.0.0.1:46032
+--- PASS: TestIdentityNormalizationE2E (0.15s)
+    --- PASS: TestIdentityNormalizationE2E/ascii_alice_with_own_password_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/full-width_c_account_with_own_password_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/zero-width_spelling_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/uppercase_spelling_is_conflict-rejected (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/bob_correct_password_binds (0.00s)
+    --- PASS: TestIdentityNormalizationE2E/bob_wrong_password_rejected (0.00s)
+PASS
+ok  	github.com/glauth/glauth/v2	0.152s

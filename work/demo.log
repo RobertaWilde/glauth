@@ -1,0 +1,5 @@
+Sun, 06 Dec 2026 00:52:46 +0800 INF Debugging enabled
+Sun, 06 Dec 2026 00:52:46 +0800 INF AP start
+Sun, 06 Dec 2026 00:52:46 +0800 ERR Identifier normalization conflict: distinct spellings collapse to one canonical key; matching is rejected until the configuration is fixed canonical=alice group=CG-000001 namespace=user.name originals=["alice","aliｃe"]
+Sun, 06 Dec 2026 00:52:46 +0800 INF Loading backend datastore=config position=0
+Sun, 06 Dec 2026 00:52:46 +0800 INF LDAP server listening address=127.0.0.1:3899
